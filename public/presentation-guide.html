@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration System - Presentation Guide</title>
+    <style>
+        @media print {
+            body { margin: 0; padding: 20px; }
+            .page-break { page-break-before: always; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        h3 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        
+        .file-ref {
+            background: #ecf0f1;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 15px 0;
+        }
+        
+        .talking-point {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        
+        .demo-step {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 10px 15px;
+            margin: 10px 0;
+        }
+        
+        .time-marker {
+            display: inline-block;
+            background: #28a745;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #3498db;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .checklist li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .checklist li:before {
+            content: "☐ ";
+            font-size: 18px;
+            margin-right: 10px;
+        }
+        
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .print-btn:hover {
+            background: #2980b9;
+        }
+        
+        .summary-box {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        
+        .directory-tree {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Print to PDF</button>
+    
+    <div class="container">
+        <h1>User Registration System - Demo Presentation Guide</h1>
+        <p><strong>Duration:</strong> 5-7 Minutes | <strong>Group Activity:</strong> JavaScript Mini Web Application</p>
+        
+        <div class="page-break"></div>
+        
+        <h2>📁 Code Directory Reference</h2>
+        <div class="directory-tree">
+js-mini-web-app/
+├── app/
+│   ├── page.tsx                    → Main page component (data management logic)
+│   ├── layout.tsx                  → App layout and metadata
+│   └── globals.css                 → Design tokens and styling
+├── components/
+│   ├── form-section.tsx            → Registration form with validation
+│   ├── data-table.tsx              → Data display with search, sort, pagination
+│   └── ui/
+│       ├── input.tsx               → Input component
+│       ├── button.tsx              → Button component
+│       └── card.tsx                → Card component
+└── types/
+    └── index.ts                    → TypeScript type definitions
+        </div>
+        
+        <h3>Key Files to Show During Presentation:</h3>
+        <ol>
+            <li><strong>components/form-section.tsx</strong> - Form validation logic</li>
+            <li><strong>app/page.tsx</strong> - Local storage operations</li>
+            <li><strong>components/data-table.tsx</strong> - Search, sort, pagination, export</li>
+            <li><strong>app/globals.css</strong> - Design tokens</li>
+        </ol>
+        
+        <div class="page-break"></div>
+        
+        <h2>Opening <span class="time-marker">45 seconds</span></h2>
+        
+        <h3>Introduction</h3>
+        <div class="talking-point">
+            <strong>Say:</strong> "Good day! Our group developed a User Registration System that demonstrates JavaScript programming with local storage integration, form validation, and advanced data management features."
+        </div>
+        
+        <h3>Technology Stack</h3>
+        <div class="talking-point">
+            <strong>Say:</strong> "We used React and Next.js, which are JavaScript frameworks. All core functionality—validation, local storage, sorting, and filtering—is implemented using pure JavaScript methods and APIs. React helps us organize our code better and manage the user interface efficiently, which is the industry-standard approach for modern web applications."
+        </div>
+        
+        <h3>Code Structure Overview</h3>
+        <div class="demo-step">
+            <strong>Action:</strong> Open VS Code file explorer and show the project structure
+        </div>
+        <div class="talking-point">
+            <strong>Say:</strong> "Let me quickly show you our project structure. The app folder contains our main page and styling. The components folder has our form and data table. The types folder defines our data structure. All the JavaScript logic is organized into these reusable components."
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Feature Demo 1: Form Validation <span class="time-marker">1.5 minutes</span></h2>
+        
+        <div class="file-ref">📂 File: components/form-section.tsx (Lines 80-110)</div>
+        
+        <h3>Live Demo Steps:</h3>
+        <div class="demo-step">
+            <strong>1. Empty submission</strong> → "First, let me try submitting an empty form"<br>
+            Show all error messages appear
+        </div>
+        
+        <div class="demo-step">
+            <strong>2. Invalid email</strong> → Type "john@invalid"<br>
+            "Notice the real-time email validation using JavaScript regex"
+        </div>
+        
+        <div class="demo-step">
+            <strong>3. Age validation</strong> → Enter "17"<br>
+            "Age must be 18 or above, as validated by our JavaScript logic"
+        </div>
+        
+        <div class="demo-step">
+            <strong>4. Phone validation</strong> → Enter "12345"<br>
+            "We implemented Philippine mobile number format validation. The input only accepts numbers, and validates the 09XX XXX XXXX format"
+        </div>
+        
+        <div class="demo-step">
+            <strong>5. Successful submission</strong> → Fill all fields correctly<br>
+            "When all validations pass, the data is saved to local storage"
+        </div>
+        
+        <h3>Code to Show:</h3>
+        <div class="code-block">
+// LINE 80-110: validateForm function
+const validateForm = () => {
+  const newErrors: FormErrors = {}
+  
+  // Email validation using JavaScript regex
+  if (!formData.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+    newErrors.email = "Please enter a valid email address"
+  }
+  
+  // Age validation using JavaScript comparison
+  if (formData.age < 18) {
+    newErrors.age = "You must be at least 18 years old"
+  }
+  
+  // Philippine phone validation using JavaScript regex
+  if (!formData.phone.match(/^(09|\+639)\d{9}$/)) {
+    newErrors.phone = "Please enter a valid Philippine mobile number"
+  }
+  
+  return newErrors
+}
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>This is in form-section.tsx starting at line 80</li>
+                <li>We use JavaScript regex for email and phone validation</li>
+                <li>JavaScript comparison operators for age validation</li>
+                <li>The function returns an object with any validation errors</li>
+            </ul>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Feature Demo 2: Local Storage Integration <span class="time-marker">1 minute</span></h2>
+        
+        <div class="file-ref">📂 File: app/page.tsx (Lines 15-25)</div>
+        
+        <h3>Live Demo Steps:</h3>
+        <div class="demo-step">
+            <strong>1.</strong> Add a new user → "Let me register a new user"
+        </div>
+        <div class="demo-step">
+            <strong>2.</strong> Open DevTools → Application → Local Storage<br>
+            "Here you can see the data stored in JSON format"
+        </div>
+        <div class="demo-step">
+            <strong>3.</strong> Refresh the page → "Watch what happens when I refresh"<br>
+            "The data persists because it's saved in local storage"
+        </div>
+        
+        <h3>Code to Show - Loading Data:</h3>
+        <div class="code-block">
+// LINE 15-25: Loading data from localStorage
+useEffect(() => {
+  const stored = localStorage.getItem('userEntries')
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored)
+      setEntries(parsed)
+    } catch (error) {
+      console.error('Error parsing stored data:', error)
+    }
+  }
+}, [])
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>This is in page.tsx at line 15</li>
+                <li>useEffect runs when the page loads</li>
+                <li>We use JavaScript's localStorage.getItem() to retrieve data</li>
+                <li>JSON.parse converts the stored string back to JavaScript objects</li>
+            </ul>
+        </div>
+        
+        <div class="file-ref">📂 File: app/page.tsx (Lines 30-35)</div>
+        
+        <h3>Code to Show - Saving Data:</h3>
+        <div class="code-block">
+// LINE 30-35: Saving data to localStorage
+const handleSubmit = (data: UserData) => {
+  const updatedEntries = [...entries, data]
+  setEntries(updatedEntries)
+  localStorage.setItem('userEntries', JSON.stringify(updatedEntries))
+}
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>When submitting, we use JavaScript spread operator to create a new array</li>
+                <li>localStorage.setItem() saves the data</li>
+                <li>JSON.stringify converts JavaScript objects to a string for storage</li>
+            </ul>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Feature Demo 3: Advanced Data Management <span class="time-marker">2.5 minutes</span></h2>
+        
+        <h3>A. Real-time Search <span class="time-marker">30 seconds</span></h3>
+        
+        <div class="file-ref">📂 File: components/data-table.tsx (Lines 50-60)</div>
+        
+        <div class="demo-step">
+            <strong>Demo:</strong> Type in search box → "Let me search for 'Maria'"<br>
+            "Notice it filters instantly across all fields—name, email, age, phone, and address"
+        </div>
+        
+        <div class="code-block">
+// LINE 50-60: Search filter using JavaScript array methods
+const filteredEntries = entries.filter(entry =>
+  entry.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  entry.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+  entry.age.toString().includes(searchQuery) ||
+  entry.phone.includes(searchQuery) ||
+  entry.address.toLowerCase().includes(searchQuery.toLowerCase())
+)
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>JavaScript's .filter() method creates a new array with matching entries</li>
+                <li>We use .toLowerCase() for case-insensitive search</li>
+                <li>The || operator checks all fields</li>
+            </ul>
+        </div>
+        
+        <h3>B. Sorting <span class="time-marker">45 seconds</span></h3>
+        
+        <div class="file-ref">📂 File: components/data-table.tsx (Lines 65-85)</div>
+        
+        <div class="demo-step">
+            <strong>Demo:</strong>
+            <ol>
+                <li>Sort by Name A-Z</li>
+                <li>Sort by Age</li>
+                <li>Sort by Date</li>
+            </ol>
+        </div>
+        
+        <div class="code-block">
+// LINE 65-85: Sorting using JavaScript sort method
+const sortedEntries = [...filteredEntries].sort((a, b) => {
+  switch (sortBy) {
+    case 'name-asc':
+      return a.name.localeCompare(b.name)  // String comparison
+    case 'age-asc':
+      return a.age - b.age  // Number comparison
+    case 'date-desc':
+      return new Date(b.createdAt).getTime() - 
+             new Date(a.createdAt).getTime()
+    default:
+      return 0
+  }
+})
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>JavaScript's .sort() method with custom comparison function</li>
+                <li>.localeCompare() for alphabetical string sorting</li>
+                <li>Subtraction for numerical sorting</li>
+                <li>JavaScript Date objects with .getTime() for date sorting</li>
+            </ul>
+        </div>
+        
+        <h3>C. Edit & Delete <span class="time-marker">45 seconds</span></h3>
+        
+        <div class="file-ref">📂 File: app/page.tsx (Lines 40-55)</div>
+        
+        <div class="demo-step">
+            <strong>Demo:</strong>
+            <ol>
+                <li>Click Edit → Form populates</li>
+                <li>Modify a field → "I'll change the phone number"</li>
+                <li>Save → "Updated in local storage"</li>
+                <li>Click Delete → "Confirmation dialog prevents accidental deletion"</li>
+                <li>Confirm → "Removed from local storage"</li>
+            </ol>
+        </div>
+        
+        <div class="code-block">
+// LINE 40-45: Edit function using JavaScript array methods
+const handleEdit = (data: UserData) => {
+  const updatedEntries = entries.map(entry =>
+    entry.id === data.id ? data : entry
+  )
+  setEntries(updatedEntries)
+  localStorage.setItem('userEntries', JSON.stringify(updatedEntries))
+}
+
+// LINE 50-55: Delete function using JavaScript filter
+const handleDelete = (id: string) => {
+  const updatedEntries = entries.filter(entry => entry.id !== id)
+  setEntries(updatedEntries)
+  localStorage.setItem('userEntries', JSON.stringify(updatedEntries))
+}
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>Edit uses JavaScript's .map() to find and replace the entry</li>
+                <li>Delete uses .filter() to remove the entry with matching ID</li>
+                <li>Both immediately update localStorage</li>
+            </ul>
+        </div>
+        
+        <h3>D. Pagination <span class="time-marker">30 seconds</span></h3>
+        
+        <div class="file-ref">📂 File: components/data-table.tsx (Lines 90-100)</div>
+        
+        <div class="demo-step">
+            <strong>Demo:</strong> Navigate pages → "5 records per page"
+        </div>
+        
+        <div class="code-block">
+// LINE 90-100: Pagination using JavaScript slice
+const itemsPerPage = 5
+const startIndex = (currentPage - 1) * itemsPerPage
+const endIndex = startIndex + itemsPerPage
+const paginatedEntries = sortedEntries.slice(startIndex, endIndex)
+
+// Calculate total pages using JavaScript Math.ceil
+const totalPages = Math.ceil(sortedEntries.length / itemsPerPage)
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>JavaScript's .slice() method extracts a portion of the array</li>
+                <li>Math.ceil rounds up to get total pages</li>
+                <li>Simple arithmetic to calculate start and end indices</li>
+            </ul>
+        </div>
+        
+        <h3>E. Export JSON <span class="time-marker">20 seconds</span></h3>
+        
+        <div class="file-ref">📂 File: components/data-table.tsx (Lines 110-125)</div>
+        
+        <div class="demo-step">
+            <strong>Demo:</strong> Click Export → Downloads JSON file → Open file to show JSON format
+        </div>
+        
+        <div class="code-block">
+// LINE 110-125: Export using JavaScript Blob API
+const handleExport = () => {
+  const dataStr = JSON.stringify(entries, null, 2)
+  const blob = new Blob([dataStr], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `user-data-${new Date().toISOString()}.json`
+  link.click()
+  URL.revokeObjectURL(url)
+}
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>JSON.stringify with formatting (null, 2) for readable output</li>
+                <li>JavaScript Blob API creates a downloadable file</li>
+                <li>URL.createObjectURL generates a temporary download link</li>
+                <li>Programmatic click triggers the download</li>
+            </ul>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Design & User Experience <span class="time-marker">45 seconds</span></h2>
+        
+        <div class="file-ref">📂 File: app/globals.css (Lines 5-20)</div>
+        
+        <div class="code-block">
+/* LINE 5-20: Semantic design tokens */
+@theme inline {
+  --color-primary: oklch(0.55 0.25 250);
+  --color-success: oklch(0.65 0.20 145);
+  --color-error: oklch(0.60 0.25 25);
+  --color-background: oklch(0.98 0.01 250);
+  --color-foreground: oklch(0.15 0.02 250);
+}
+        </div>
+        
+        <div class="talking-point">
+            <strong>Key Points:</strong>
+            <ul>
+                <li>We use CSS custom properties (CSS variables) for theming</li>
+                <li>Semantic naming makes the code maintainable</li>
+                <li>OKLCH color space for consistent, accessible colors</li>
+            </ul>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Conclusion <span class="time-marker">30 seconds</span></h2>
+        
+        <div class="summary-box">
+            <h3>Summary</h3>
+            <p><strong>Say:</strong> "To summarize, our User Registration System demonstrates JavaScript mastery across multiple files:"</p>
+            <ul>
+                <li>✓ <strong>form-section.tsx</strong> - JavaScript regex validation and event handling</li>
+                <li>✓ <strong>page.tsx</strong> - JavaScript localStorage API and array methods</li>
+                <li>✓ <strong>data-table.tsx</strong> - JavaScript filter, sort, slice, and Blob API</li>
+                <li>✓ <strong>globals.css</strong> - CSS design tokens for consistent styling</li>
+            </ul>
+            <p>"All assignment requirements implemented using JavaScript, organized with React for better code structure. Thank you!"</p>
+        </div>
+        
+        <div class="page-break"></div>
+        
+        <h2>Quick Reference Card</h2>
+        <p><strong>File Navigation Cheat Sheet - Keep this visible during presentation!</strong></p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Feature</th>
+                    <th>File</th>
+                    <th>Line Range</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Form Validation</td>
+                    <td>components/form-section.tsx</td>
+                    <td>80-110</td>
+                </tr>
+                <tr>
+                    <td>Phone Number Filter</td>
+                    <td>components/form-section.tsx</td>
+                    <td>200-210</td>
+                </tr>
+                <tr>
+                    <td>Load from Storage</td>
+                    <td>app/page.tsx</td>
+                    <td>15-25</td>
+                </tr>
+                <tr>
+                    <td>Save to Storage</td>
+                    <td>app/page.tsx</td>
+                    <td>30-35</td>
+                </tr>
+                <tr>
+                    <td>Edit Entry</td>
+                    <td>app/page.tsx</td>
+                    <td>40-45</td>
+                </tr>
+                <tr>
+                    <td>Delete Entry</td>
+                    <td>app/page.tsx</td>
+                    <td>50-55</td>
+                </tr>
+                <tr>
+                    <td>Search Filter</td>
+                    <td>components/data-table.tsx</td>
+                    <td>50-60</td>
+                </tr>
+                <tr>
+                    <td>Sorting Logic</td>
+                    <td>components/data-table.tsx</td>
+                    <td>65-85</td>
+                </tr>
+                <tr>
+                    <td>Pagination</td>
+                    <td>components/data-table.tsx</td>
+                    <td>90-100</td>
+                </tr>
+                <tr>
+                    <td>Export JSON</td>
+                    <td>components/data-table.tsx</td>
+                    <td>110-125</td>
+                </tr>
+                <tr>
+                    <td>Design Tokens</td>
+                    <td>app/globals.css</td>
+                    <td>5-20</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="page-break"></div>
+        
+        <h2>Presentation Checklist</h2>
+        
+        <h3>Setup (5 minutes before):</h3>
+        <ul class="checklist">
+            <li>Open VS Code with file explorer visible</li>
+            <li>Open browser with app running at localhost:3000</li>
+            <li>Open DevTools (Application tab ready)</li>
+            <li>Have 5-7 sample entries pre-loaded</li>
+            <li>Print this guide or have it on second screen</li>
+            <li>Bookmark key files in VS Code</li>
+        </ul>
+        
+        <h3>During Presentation:</h3>
+        <ul class="checklist">
+            <li>Show feature first, then navigate to code</li>
+            <li>Use Quick Reference Card to jump to exact lines</li>
+            <li>Point out JavaScript methods explicitly</li>
+            <li>Keep VS Code and browser side-by-side</li>
+            <li>Stay within 5-7 minute time limit</li>
+        </ul>
+        
+        <h3>Pro Tips:</h3>
+        <ul>
+            <li>Use VS Code's "Go to Line" (Ctrl+G) to jump quickly</li>
+            <li>Split VS Code editor to show multiple files</li>
+            <li>Zoom in on code (Ctrl++) for better visibility</li>
+            <li>Have Quick Reference Card visible at all times</li>
+            <li>Practice timing - aim for 5-6 minutes to leave room for questions</li>
+        </ul>
+        
+        <div class="page-break"></div>
+        
+        <h2>Anticipated Questions & Answers</h2>
+        
+        <h3>Q: "Why didn't you use vanilla JavaScript?"</h3>
+        <div class="talking-point">
+            <strong>A:</strong> "We did use vanilla JavaScript for all the core logic. React is a JavaScript library that helps organize our code into reusable components. All the validation, local storage operations, sorting, and filtering use pure JavaScript methods. React just provides the structure and automatic UI updates."
+        </div>
+        
+        <h3>Q: "Can you show me the JavaScript code?"</h3>
+        <div class="talking-point">
+            <strong>A:</strong> "[Open any component file] As you can see, we're using JavaScript methods like .filter(), .sort(), .map(), localStorage.setItem(), JSON.parse(), regex patterns, and conditional logic throughout the application."
+        </div>
+        
+        <h3>Q: "What if the browser doesn't support local storage?"</h3>
+        <div class="talking-point">
+            <strong>A:</strong> "We could add a feature detection check using JavaScript: if (typeof Storage !== 'undefined') to handle browsers without local storage support, though all modern browsers support it."
+        </div>
+        
+        <h3>Q: "How does the data persist?"</h3>
+        <div class="talking-point">
+            <strong>A:</strong> "The browser's localStorage API stores data as key-value pairs on the user's computer. We use JavaScript's JSON.stringify to convert our data to a string for storage, and JSON.parse to convert it back when loading."
+        </div>
+        
+        <div class="summary-box" style="margin-top: 40px;">
+            <h3>Key Message</h3>
+            <p><strong>"We built a complete, functional application using JavaScript for all core logic, demonstrating mastery of form validation, local storage, data manipulation, and modern web development practices."</strong></p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: #f8f9fa; border-radius: 5px;">
+            <h2 style="color: #28a745;">Good luck with your presentation!</h2>
+            <p>You've built something impressive. Be confident and show your work with pride!</p>
+        </div>
+    </div>
+</body>
+</html>
