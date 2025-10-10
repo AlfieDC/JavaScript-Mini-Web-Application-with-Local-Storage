@@ -68,7 +68,7 @@ A full-featured user registration system built with JavaScript, React, and Next.
 
 1. **Clone the repository**
 \`\`\`bash
-git clone https://github.com/YOUR_USERNAME/js-mini-web-app.git
+git clone https://github.com/AlfieDC/js-mini-web-app.git
 cd js-mini-web-app
 \`\`\`
 
